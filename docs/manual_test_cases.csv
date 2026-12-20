@@ -1,0 +1,21 @@
+Test ID,Module,Type,Scenario,Steps,Expected Result,Priority
+TC-01,Login,Functional,Valid credentials login,"Open login page -> Enter valid user & pass -> Submit",Redirects to secure area with confirmation banner,Critical
+TC-02,Login,Negative,Invalid password rejected,"Enter valid user + wrong password -> Submit",Displays invalid password error message,High
+TC-03,Login,Negative,Invalid username rejected,"Enter unknown username + valid pass -> Submit",Displays invalid username error message,High
+TC-04,Login,Boundary,Empty form submission,"Leave username & password empty -> Submit",Validation error shown; login blocked,High
+TC-05,Login,Security,SQL injection input rejected,"Enter ' OR '1'='1 in username -> Submit",Login denied without server exception,Critical
+TC-06,Booking,Functional,Create valid salon appointment,"Select stylist, date, time slot -> Submit",Appointment saved and confirmation shown,Critical
+TC-07,Booking,Negative,Prevent double booking,"Attempt booking an already reserved slot",Slot disabled or conflict error returned,Critical
+TC-08,Booking,Boundary,Past date selection blocked,"Try selecting yesterday's date",Date picker disallows past dates,Medium
+TC-09,Booking,Cross-Browser,Desktop Chrome responsive layout,"Open booking page at 1280x800 in Chrome",No overlapping text or clipped buttons,High
+TC-10,Booking,Cross-Browser,Desktop Edge responsive layout,"Open booking page at 1280x800 in Edge",Same layout and working form validation,High
+TC-11,Booking,Cross-Browser,Mobile viewport check,"Open booking page at 375x812 viewport",Vertical stacking with readable touch targets,High
+TC-12,API,Smoke,GET /api/health returns 200,"Send GET request to /api/health",HTTP 200 with status ok and totalRuns,Critical
+TC-13,API,Functional,POST /api/triage classifies issue,"Send title + description JSON",HTTP 200 with priority, category, nextSteps,Critical
+TC-14,API,Negative,POST /api/triage missing field,"Send JSON without description",HTTP 400 with descriptive error message,High
+TC-15,API,Negative,Malformed JSON request,"Send invalid JSON body",HTTP 400 without crashing server,High
+TC-16,API,Functional,POST /api/analyze-logs parses errors,"Send multi-line log with ERROR/FATAL",HTTP 200 with accurate errorCount and severity,High
+TC-17,API,Functional,GET /api/runs search filter,"Send GET /api/runs?search=Docker",Returns only matching SQLite records,Medium
+TC-18,API,Functional,DELETE /api/runs/:id existing run,"Send DELETE for valid run ID",HTTP 200 and record removed from DB,Medium
+TC-19,API,Negative,DELETE /api/runs/:id missing ID,"Send DELETE for ID 9999",HTTP 404 not found error returned,Medium
+TC-20,UI,Regression,Dark/light theme toggle persists,"Toggle Dark Mode -> Refresh page",Theme preference restored from localStorage,Low

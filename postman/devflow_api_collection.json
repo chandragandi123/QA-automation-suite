@@ -1,0 +1,96 @@
+{
+  "info": {
+    "name": "DevFlow MCP & Public REST API Checks",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3001" }
+  ],
+  "item": [
+    {
+      "name": "Health Check (200)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Has ok status', () => pm.expect(pm.response.json().status).to.eql('ok'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Triage Valid Issue (200)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Login API 500 error\",\"description\":\"Empty token crashes auth middleware\"}"
+        },
+        "url": "{{baseUrl}}/api/triage"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Returns priority and category', () => {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data).to.have.property('priority');",
+              "  pm.expect(data).to.have.property('category');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Triage Invalid Payload (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Missing description\"}"
+        },
+        "url": "{{baseUrl}}/api/triage"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Rejects invalid input with 400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List Workflow Runs (200)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/runs?limit=10"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Runs is an array', () => pm.expect(pm.response.json().runs).to.be.an('array'));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
