@@ -31,9 +31,9 @@ public abstract class BaseTest {
         } else {
             ChromeOptions options = new ChromeOptions();
             if (headless) {
-                options.addArguments("--headless=new", "--no-sandbox", "--disable-dev-shm-usage");
+                options.addArguments("--headless=new", "--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu");
             }
-            options.addArguments("--window-size=1280,800");
+            options.addArguments("--remote-allow-origins=*", "--window-size=1280,800");
             driver = new ChromeDriver(options);
         }
 

@@ -10,11 +10,17 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: 'temurin'
           java-version: '17'
           cache: 'maven'
       - name: Run TestNG regression suite (headless Chrome)
         run: mvn -B test -Dbrowser=chrome -Dheadless=true
+      - name: Print Surefire failure reports
+        if: failure()
+        run: |
+          if [ -d target/surefire-reports ]; then
+            cat target/surefire-reports/*.txt || true
+          fi
